@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-motion="full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tumelo Mawayi | Software Developer &amp; Founder</title>
+  <meta name="description" content="Tumelo Mawayi — first-year WeThinkCode_ student, software developer and founder of NexLink SolutionsZA, based in Johannesburg, South Africa." />
+  <meta name="theme-color" content="#0d0d0f" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tumelo Mawayi | Software Developer &amp; Founder" />
+  <meta property="og:description" content="Tumelo Mawayi — first-year WeThinkCode_ student, software developer and founder of NexLink SolutionsZA, based in Johannesburg, South Africa." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#home">Skip to content</a>
+
+  <!-- Floating quick links (right) -->
+  <nav class="floating-actions" aria-label="Quick links">
+    <a href="#work">Projects <span>↓</span></a>
+    <a href="#contact">Contact <span>↓</span></a>
+    <a class="primary" id="cv-link" href="cv.html" target="_blank" rel="noopener">View CV <span>↗</span></a>
+  </nav>
+  <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false"><i></i><span>Experience</span></button>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="home" class="hero-section" aria-labelledby="hero-name">
+      <div class="motion-flock" aria-hidden="true"></div>
+      <div class="stage">
+        <h1 id="hero-name" class="hero-name"></h1>
+
+        <div class="hero-character">
+          <div class="character-wrap" data-state="loading" role="img" aria-label="Interactive 3D character beside the introduction">
+            <div class="character-canvas"></div>
+            <div class="character-hover" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="thought" aria-live="polite">
+          <svg class="thought-outline" viewBox="0 0 520 320" aria-hidden="true">
+            <defs>
+              <linearGradient id="thought-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff624b" /><stop offset="1" stop-color="#8b9eff" />
+              </linearGradient>
+            </defs>
+            <path d="M150 210c-50 4-92-22-92-62 0-34 30-58 64-58 6-40 52-70 104-62 30-28 92-30 124 0 46-8 96 18 102 60 40 6 62 34 56 66-6 36-46 58-92 52-22 26-76 34-112 16-32 20-96 18-124-8-10 0-20-2-30-4z" />
+            <circle cx="110" cy="248" r="16" /><circle cx="76" cy="284" r="9" /><circle cx="56" cy="306" r="5" />
+          </svg>
+          <p id="thought-roles" class="thought-roles"></p>
+        </div>
+      </div>
+
+      <div class="hero-intro">
+        <p id="hero-intro"></p>
+        <p class="hero-location" id="hero-location"></p>
+        <div class="hero-actions">
+          <a class="cta primary" href="#work">Explore my work <span>↗</span></a>
+          <a class="cta secondary" href="#journey">About me <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOOLKIT ============ -->
+    <section id="toolkit" class="chapter toolkit">
+      <div class="toolkit-copy reveal">
+        <p class="eyebrow">Tools in orbit</p>
+        <h2 class="display">My toolkit</h2>
+        <p class="lead">A connected stack.<br />Built one project at a time.</p>
+        <p class="muted">Spin the globe. Pick a technology to see where it fits in my work.</p>
+        <div class="orbit-controls">
+          <button class="pill outline" id="orbit-pause" type="button">Pause orbit</button>
+          <small>Drag to spin · select a node · use arrow keys to explore</small>
+        </div>
+        <div class="orbit-detail" id="orbit-detail" hidden></div>
+        <button class="link-btn" id="orbit-list-toggle" type="button">Explore technologies as a list</button>
+        <ul class="orbit-list" id="orbit-list" hidden></ul>
+      </div>
+      <div class="orbit" id="orbit">
+        <div class="orbit-stage"><canvas aria-hidden="true"></canvas><div class="orbit-nodes"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section id="work" class="chapter work">
+      <header class="work-head reveal">
+        <h2 class="display">Selected<br />work</h2>
+        <p>Start with the builds that connect interfaces, application state and real data.</p>
+      </header>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="games" aria-pressed="false">Games</button>
+        <button type="button" data-f="interfaces" aria-pressed="false">Interfaces</button>
+        <button type="button" data-f="fullstack" aria-pressed="false">Fullstack</button>
+        <button type="button" data-f="experiments" aria-pressed="false">Experiments</button>
+      </div>
+      <p class="project-count" id="project-count"></p>
+      <div class="project-grid" id="project-grid"></div>
+    </section>
+
+    <section class="chapter explore">
+      <h2 class="display reveal">More to explore</h2>
+      <p>Smaller experiments and collaborative builds. Open the archive when you want to dig deeper.</p>
+      <a class="archive-btn" href="#">Explore the full archive <span>＋</span></a>
+    </section>
+
+    <!-- ============ GITHUB ============ -->
+    <section class="chapter github">
+      <div class="gh-head">
+        <div>
+          <p class="eyebrow mono">Open source · live activity</p>
+          <h2><span id="gh-count">—</span> contributions in the last year</h2>
+        </div>
+        <a id="gh-link" href="#" target="_blank" rel="noopener">View GitHub profile ↗</a>
+      </div>
+      <div class="gh-panel">
+        <div class="gh-top"><small id="gh-status" aria-live="polite">Loading public GitHub activity…</small><button class="pill outline light" id="gh-refresh" type="button">Refresh</button></div>
+        <div class="gh-body">
+          <div class="gh-days"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+          <div class="gh-cal">
+            <div class="gh-months" id="gh-months"></div>
+            <div class="gh-grid" id="gh-grid"></div>
+          </div>
+        </div>
+        <div class="gh-legend">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</div>
+      </div>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section id="journey" class="chapter journey">
+      <h2 class="display reveal">My Journey</h2>
+      <p class="muted">Where I started, who I am, where I'm going.</p>
+      <div class="jt" id="journey-track">
+        <div class="jt-line"><span></span></div>
+        <ol id="journey-list"></ol>
+      </div>
+      <article class="workbench reveal">
+        <p class="eyebrow mono">On the workbench</p>
+        <h3 id="wb-title"></h3>
+        <p id="wb-text"></p>
+        <small id="wb-updated"></small>
+        <div class="wb-actions"><a class="pill outline" id="wb-follow" href="#" target="_blank" rel="noopener">Follow the build ↗</a><a class="pill outline" href="#work">See my projects ↓</a></div>
+      </article>
+    </section>
+
+    <!-- ============ CERTS ============ -->
+    <section class="chapter certs">
+      <h2 class="display reveal">Education &amp; credentials</h2>
+      <p class="muted">The programmes behind the foundations I've built.</p>
+      <div class="cert-grid" id="cert-grid"></div>
+    </section>
+
+    <!-- ============ WORK WITH ME ============ -->
+    <section class="chapter traits" id="work-with-me">
+      <h2 class="display reveal">What it's like to work with me</h2>
+      <p class="muted center">Curious, dependable, and happiest when a good idea becomes something people can use.</p>
+      <div class="trait-grid" id="trait-grid"></div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="chapter contact">
+      <h2 class="display">Let's connect.</h2>
+      <p>Open for opportunities, collaboration, or just a technical chat.</p>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Reach out directly</h3>
+          <p>I typically respond within 24 hours.</p>
+          <div class="contact-buttons">
+            <a class="pill dark" id="mail-link" href="#">Send an email ↗</a>
+            <button class="pill outline dark-line" id="copy-email" type="button">Copy email</button>
+          </div>
+          <div class="socials">
+            <a id="social-mail" href="#" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 6l9 7 9-7"/></svg></a>
+            <a id="social-in" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M5 9v10M5 5v.01M10 19v-6a3 3 0 0 1 6 0v6M10 9v10"/></svg></a>
+            <a id="social-gh" href="#" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <label for="cf-name">Your name</label>
+          <input id="cf-name" name="name" placeholder="Jane Doe" required />
+          <label for="cf-email">Email address</label>
+          <input id="cf-email" name="email" type="email" placeholder="jane@example.com" required />
+          <label for="cf-msg">What would you like to build?</label>
+          <textarea id="cf-msg" name="message" placeholder="Tell me a little about it…" required></textarea>
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="send" type="submit">Send message ↗</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span id="footer-name"></span>
+    <span>© <span id="footer-year">2026</span> · Designed and built in South Africa.</span>
+    <span><a id="footer-gh" href="#" target="_blank" rel="noopener">GitHub ↗</a> · <a href="#home">Back to top ↑</a></span>
+  </footer>
+
+  <dialog id="quick-look" class="quick-look">
+    <form method="dialog"><button class="ql-close" aria-label="Close">×</button></form>
+    <div class="ql-body"></div>
+  </dialog>
+</body>
+</html>
